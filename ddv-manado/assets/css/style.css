@@ -1,0 +1,615 @@
+/* 
+   MASTER STYLE - DDV MANADO (CLEAN, OPTIMIZED & REORGANIZED)
+   Dibuat berdasarkan Mockup Figma & DPPL
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* ===================================================
+   1. RESET & VARIABLE
+   =================================================== */
+:root {
+    --primary: #28a745;         /* Hijau DDV */
+    --primary-dark: #218838;
+    --secondary: #333333;
+    --white: #ffffff;
+    --gray-light: #f8fafc;
+    --text-muted: #64748b;
+    --shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--secondary);
+    background-color: var(--white);
+    line-height: 1.6;
+}
+
+/* Mencegah pergeseran navigasi saat pindah halaman tinggi & rendah */
+html {
+    scrollbar-gutter: stable;
+}
+
+/* ===================================================
+   2. PUBLIC NAVIGATION (NAVBAR - 3 COLUMN GRID)
+   =================================================== */
+.navbar {
+    background-color: var(--primary);
+    padding: 15px 5%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    display: grid !important;
+    grid-template-columns: 200px 1fr 200px !important; /* Mengunci presisi posisi kiri, tengah, kanan */
+    align-items: center !important;
+    width: 100% !important;
+    max-width: 1200px !important;
+    margin: auto !important;
+}
+
+.logo {
+    color: var(--white);
+    font-weight: 800;
+    font-size: 24px;
+    text-decoration: none;
+    letter-spacing: -1px;
+    grid-column: 1 !important;
+    display: inline-block !important;
+    white-space: nowrap !important;
+}
+
+.nav-links {
+    list-style: none !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important; /* MENU DI TENGAH PERSIS */
+    gap: 15px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    grid-column: 2 !important;
+}
+
+.nav-links li {
+    display: inline-block !important;
+    white-space: nowrap !important;
+}
+
+.nav-links li a {
+    color: var(--white) !important;
+    text-decoration: none !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    padding: 8px 16px !important;
+    border-radius: 20px !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important; /* Efek transisi smooth figma */
+    display: inline-block !important;
+    white-space: nowrap !important;
+}
+
+.nav-links li a:hover {
+    background-color: rgba(255, 255, 255, 0.12) !important;
+    color: #ffffff !important;
+}
+
+.nav-links li a.active {
+    background-color: rgba(255, 255, 255, 0.25) !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.05) !important;
+}
+
+.btn-daftar-nav {
+    background: var(--white);
+    color: var(--primary) !important;
+    padding: 8px 25px !important;
+    border-radius: 30px !important;
+    text-decoration: none !important;
+    font-weight: 700 !important;
+    font-size: 13px !important;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1) !important;
+    grid-column: 3 !important;
+    justify-self: end !important; /* Selalu mepet ke kanan */
+}
+
+/* ===================================================
+   3. HERO SECTION
+   =================================================== */
+.hero {
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('../img/hero-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--white);
+    text-align: center;
+    padding: 0 10%;
+}
+
+.hero h1 {
+    font-size: 55px;
+    font-weight: 800;
+    line-height: 1.1;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* ===================================================
+   4. CONTENT SECTION (GREEN BACKGROUND)
+   =================================================== */
+.section-green {
+    background-color: var(--primary);
+    padding: 80px 10%;
+    color: var(--white);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.section-header h2 {
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.btn-white-outline {
+    background: var(--white);
+    color: var(--primary);
+    padding: 10px 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+/* ===================================================
+   5. CARDS (FOR ACTIVITIES & GALLERY)
+   =================================================== */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.custom-card {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 25px;
+    overflow: hidden;
+    transition: 0.4s;
+    backdrop-filter: blur(5px);
+}
+
+.custom-card:hover {
+    transform: translateY(-10px);
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.custom-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 25px;
+}
+
+.card-content h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.card-content p {
+    font-size: 13px;
+    opacity: 0.9;
+    margin-bottom: 5px;
+}
+
+/* ===================================================
+   6. ADMIN DASHBOARD LAYOUT
+   =================================================== */
+.admin-container {
+    display: flex;
+    min-height: 100vh;
+    background-color: var(--gray-light);
+}
+
+.sidebar {
+    width: 280px;
+    background: var(--white);
+    padding: 40px 25px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 10px 0 30px rgba(0,0,0,0.02);
+    position: fixed;
+    height: 100%;
+}
+
+.sidebar-logo {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+.sidebar nav a {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    color: var(--text-muted);
+    text-decoration: none;
+    border-radius: 15px;
+    margin-bottom: 10px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.sidebar nav a:hover {
+    background: #f1f5f9;
+    color: var(--primary);
+}
+
+.sidebar nav a.active {
+    background: var(--primary);
+    color: var(--white);
+    box-shadow: 0 8px 20px rgba(40, 167, 69, 0.25);
+}
+
+.main-content {
+    flex: 1;
+    margin-left: 280px; /* Lebar Sidebar */
+    padding: 50px;
+}
+
+/* ===================================================
+   7. STATS, TABLES, & FORMS IN ADMIN
+   =================================================== */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+.stat-card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--shadow);
+    border: 1px solid #f1f5f9;
+}
+
+.stat-info h2 {
+    font-size: 36px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+}
+
+.bg-light-green { background: #dcfce7; color: #166534; }
+.bg-light-blue  { background: #dbeafe; color: #1e40af; }
+
+.table-container {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: var(--shadow);
+    margin-top: 30px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    text-align: left;
+    padding: 15px;
+    color: var(--text-muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    border-bottom: 2px solid #f1f5f9;
+}
+
+td {
+    padding: 20px 15px;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 14px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 15px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-family: inherit;
+    transition: 0.3s;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: white;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: var(--white);
+    padding: 15px 30px;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+    width: 100%;
+}
+
+.header h1 {
+    font-size: 30px;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin: 0;
+    color: #333;
+}
+
+/* ===================================================
+   8. MODAL STYLE (POP-UP)
+   =================================================== */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.6);
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background-color: #fff;
+    margin: 10% auto;
+    padding: 30px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 500px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+
+.modal-content h3 { color: #28a745; margin-bottom: 20px; }
+.modal-content ol { text-align: left; font-size: 14px; margin-bottom: 25px; line-height: 1.6; color: #555; }
+.modal-content ol li { margin-bottom: 10px; }
+
+.btn-lanjut {
+    background: #28a745;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px; right: 20px;
+    font-size: 24px; cursor: pointer; color: #aaa;
+}
+
+/* ===================================================
+   9. CTA SECTIONS (FIGMA STYLE)
+   =================================================== */
+.cta-container {
+    padding: 80px 10%;
+    text-align: center;
+}
+
+.cta-card-figma {
+    background-color: var(--primary);
+    padding: 60px 40px;
+    border-radius: 30px;
+    color: var(--white);
+    box-shadow: 0 15px 35px rgba(40, 167, 69, 0.15);
+    max-width: 1100px;
+    margin: auto;
+}
+
+.cta-card-figma h2 {
+    font-size: 34px;
+    font-weight: 800;
+    margin-bottom: 35px;
+    line-height: 1.3;
+}
+
+.cta-button-group {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.btn-figma-pill {
+    background: var(--white) !important;
+    color: var(--primary) !important;
+    padding: 14px 40px !important;
+    border-radius: 30px !important;
+    text-decoration: none !important;
+    font-weight: 700 !important;
+    font-size: 15px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06) !important;
+    transition: all 0.3s ease !important;
+}
+
+.btn-figma-pill:hover {
+    transform: translateY(-3px) !important;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12) !important;
+}
+
+.btn-figma-pill-outline {
+    background: transparent !important;
+    color: var(--white) !important;
+    border: 2px solid var(--white) !important;
+    padding: 12px 40px !important;
+    border-radius: 30px !important;
+    text-decoration: none !important;
+    font-weight: 700 !important;
+    font-size: 15px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    transition: all 0.3s ease !important;
+}
+
+.btn-figma-pill-outline:hover {
+    background: var(--white) !important;
+    color: var(--primary) !important;
+    transform: translateY(-3px) !important;
+}
+
+/* ===================================================
+   10. LAYOUT KEGIATAN, GALERI & KONTAK PUBLIK
+   =================================================== */
+
+.public-kegiatan-container {
+    padding: 60px 8% !important;
+    max-width: 1200px !important;
+    margin: auto !important;
+}
+
+.kegiatan-grid-pro {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)) !important; /* Menjadikan grid seimbang */
+    gap: 30px !important;
+    margin-top: 40px !important;
+}
+
+.kegiatan-card-pro {
+    background: #ffffff !important;
+    border: 1.5px solid #28a745 !important;
+    border-radius: 20px !important;
+    overflow: hidden !important;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.03) !important;
+    transition: transform 0.3s ease !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+.kegiatan-card-pro:hover {
+    transform: translateY(-5px) !important;
+}
+
+.kegiatan-card-pro img {
+    width: 100% !important;
+    height: 220px !important;
+    object-fit: cover !important;
+}
+
+.kegiatan-card-body {
+    padding: 25px !important;
+}
+
+.kegiatan-card-body h3 {
+    margin: 0 0 12px 0 !important;
+    color: #28a745 !important;
+    font-size: 20px !important;
+    font-weight: 700 !important;
+}
+
+.kegiatan-card-body p {
+    margin: 0 0 8px 0 !important;
+    font-size: 14px !important;
+    color: #555 !important;
+}
+
+.contact-container {
+    padding: 60px 8% !important;
+    max-width: 1200px !important;
+    margin: auto !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important; /* Membagi dua bagian seimbang */
+    gap: 50px !important;
+    align-items: start !important;
+}
+
+@media (max-width: 768px) {
+    .contact-container {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+.contact-card-pro {
+    background: #ffffff !important;
+    padding: 40px !important;
+    border-radius: 20px !important;
+    border: 2px solid #28a745 !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03) !important;
+}
+
+.contact-item {
+    margin-bottom: 25px !important;
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 15px !important;
+}
+
+.contact-item-icon {
+    font-size: 24px !important;
+    color: #28a745 !important;
+}
+
+.contact-item-text h4 {
+    margin: 0 0 5px 0 !important;
+    font-size: 16px !important;
+    color: #333 !important;
+    font-weight: 700 !important;
+}
+
+.contact-item-text p {
+    margin: 0 !important;
+    font-size: 14px !important;
+    color: #666 !important;
+    line-height: 1.6 !important;
+}

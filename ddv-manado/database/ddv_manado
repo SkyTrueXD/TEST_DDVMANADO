@@ -1,0 +1,16 @@
+CREATE TABLE IF NOT EXISTS admin (
+    id_admin INT PRIMARY KEY AUTO_INCREMENT,
+    nama_admin VARCHAR(50),
+    password VARCHAR(255),
+    hak_akses VARCHAR(20)
+);
+
+-- Gunakan password admin123 (Sudah di-hash agar aman)
+INSERT INTO admin (nama_admin, password, hak_akses) 
+VALUES ('admin', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Admin');
+
+-- Tambahkan tabel relawan untuk testing statistik
+CREATE TABLE IF NOT EXISTS relawan (
+    id_relawan INT PRIMARY KEY AUTO_INCREMENT,
+    nama_lengkap VARCHAR(100)
+);
